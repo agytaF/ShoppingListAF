@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView x:Name="andzej"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingListAF.Controls.ProductControl"
+             xmlns:control="clr-namespace:ShoppingListAF.Controls"
+             x:DataType="control:ProductControl">
+    <VerticalStackLayout BindingContext="{x:Reference andzej}">
+        <Border 
+            Stroke="{Binding color}"
+            StrokeThickness="2"
+            Padding="5"
+            Margin="5">
+            <VerticalStackLayout>
+                <Label 
+                    Text="{Binding ProductName}"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Center" />
+                <HorizontalStackLayout
+                    HorizontalOptions="Center"
+                    Spacing="10">
+                    <Label 
+                    Text="{Binding Quantity}"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Center" />
+
+                    <Label 
+                    Text="{Binding UnitTypeString}"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Center" />
+                </HorizontalStackLayout>
+                <HorizontalStackLayout
+                    HorizontalOptions="Center"
+                    Spacing="10">
+                    <Entry 
+                        WidthRequest="100"
+                        Keyboard="Numeric"
+                        Text="{Binding Quantity, Mode=TwoWay}"
+                        TextChanged="OnQuantityTextChanged"
+                        />
+                    <Button 
+                        Text="Dodaj Ilość"
+                        Clicked="IncreaseQuantity"/>
+                    <Button 
+                        Text="Zmniejsz Ilość"
+                        Clicked="DecreaseQuantity"/>
+                </HorizontalStackLayout>
+                <HorizontalStackLayout
+                    HorizontalOptions="Center"
+                    Spacing="10"
+                    Margin="0,5,0,0">
+                    <Button 
+                        Text="Usuń Produkt"
+                        Command="{Binding DeleteProduct}"
+                        CommandParameter="{Binding ProductId}"/>
+                    <Button
+                        Text="Oznacz jako kupiony"
+                        class="toggleBought"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+</ContentView>

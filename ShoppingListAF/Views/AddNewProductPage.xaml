@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingListAF.Views.AddNewProductPage"
+             Title="AddNewProductPage">
+    <VerticalStackLayout>
+        <Label 
+            Text="Dodaj nowy produkt"
+            FontAttributes="Bold"
+            FontSize="Large"
+            HorizontalOptions="Center"
+            Margin="0,10,0,10"
+            />
+        <Entry
+            x:Name="ProductNameEntry"
+            Placeholder="Nazwa produktu"
+            Margin="20,0,20,10"
+            />
+        <Entry
+            x:Name="QuantityEntry"
+            Placeholder="Ilość"
+            Keyboard="Numeric"
+            Margin="20,0,20,10"/>
+        <Picker
+            x:Name="UnitTypePicker"
+            Title="Wybierz jednostkę"
+            Margin="20,0,20,10">
+            <Picker.Items>
+                <x:String>Piece</x:String>
+                <x:String>Kilogram</x:String>
+                <x:String>Liter</x:String>
+                <x:String>Pound</x:String>
+                <x:String>Ounce</x:String>
+            </Picker.Items>
+        </Picker>
+        <Picker
+            x:Name="CategoryPicker"
+            Title="Wybierz kategorię"
+            Margin="20,0,20,10">
+            
+        </Picker>
+        
+            
+            <Button
+            Text="Dodaj Produkt"
+            HorizontalOptions="Center"
+            Clicked="OnAddProductButtonClicked"
+            Margin="0,10,0,0"/>
+    </VerticalStackLayout>
+</ContentPage>

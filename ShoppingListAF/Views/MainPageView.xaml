@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingListAF.Views.MainPageView"
+             Title="MainPageView"
+             xmlns:controls="clr-namespace:ShoppingListAF.Controls"
+             xmlns:models="clr-namespace:ShoppingListAF.Models"
+             x:DataType="models:AllCategoriesModel">
+    <VerticalStackLayout>
+        <Button 
+            Text="Dodaj Nowy Produkt"
+            HorizontalOptions="Center"
+            Clicked="OnAddNewProductButtonClicked"
+            Margin="0,10,0,10"/>
+        <Button 
+            Text="Dodaj Nową Kategorię"
+            HorizontalOptions="Center"
+            Clicked="OnAddNewCategoryClicked"/>
+        <CollectionView ItemsSource="{Binding Categories}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:CategoryModel">
+                    <controls:CategoryControl 
+                    CategoryName="{Binding Name}"
+                    Products="{Binding Products}"/>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        
+    </VerticalStackLayout>
+</ContentPage>
